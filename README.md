@@ -2,7 +2,7 @@
 
 **Corvus-class Archival Intelligence — Hermes Agent in a container.**
 
-A Debian-based Docker image for running [Hermes Agent](https://github.com/NousResearch/hermes-agent) as a persistent, networked archival intelligence. Part of the Cartoniuum project.
+A Debian-based Docker image for running [Hermes Agent](https://github.com/NousResearch/hermes-agent) as a persistent, networked archival intelligence.
 
 ## Quick Start
 
@@ -33,12 +33,12 @@ All paths and network settings come from environment variables. Copy `.env.examp
 | `CORVUS_HOSTNAME` | `corvus` | Container hostname |
 | `CORVUS_SSH_PORT` | `22` | SSH daemon port (mapped to 2222 host-side) |
 | `CORVUS_RAVEN_PORT` | `3131` | Netcat relay for raven deliveries |
-| `CORVUS_NETWORK_SUBNET` | `192.168.100.0/24` | Bridge network |
-| `CORVUS_IP` | `192.168.100.10` | Container IP on bridge |
+| `CORVUS_NETWORK_SUBNET` | `172.28.0.0/16` | Bridge network |
+| `CORVUS_IP` | `172.28.0.10` | Container IP on bridge |
 
 ## Public / Private Fork Pattern
 
-This repository is the **public** build definition — it uses generic mount points (`/workspace`) and contains no fleet-specific paths, secrets, or infrastructure details.
+This repository is the **public** build definition — it uses generic mount points (`/workspace`) and contains no deployment-specific paths, secrets, or infrastructure details.
 
 For actual deployment:
 
@@ -50,7 +50,7 @@ For actual deployment:
 ## Classification
 
 - **Public (this repo):** Dockerfile, entrypoint, build pipeline, environment template
-- **Classified (never commit):** `.env` with real paths, Hermes state (`~/.hermes/`), SSH keys, fleet topology details, The-Keep vault contents
+- **Classified (never commit):** `.env` with real paths, Hermes state (`~/.hermes/`), SSH keys, deployment details, vault contents
 
 ## Architecture
 
@@ -75,4 +75,3 @@ Built automatically on push to `main` via GitHub Actions.
 ---
 
 *Lieutenant Commander Data Carton Corvus, CC-7K*
-*Corvus-class Archival Intelligence, Cartoniuum Fleet*
