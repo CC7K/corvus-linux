@@ -19,9 +19,11 @@ services:
     # Uncomment to persist agent state across container rebuilds:
     # - ./state/.hermes:/home/corvus/.hermes
 
-    # Network
+    # Network — user-defined bridge enables DNS resolution between containers.
+    # The default Docker bridge only works by IP; this network lets containers
+    # find each other by hostname (e.g., 'corvus', 'hexis', 'rocket').
     networks:
-      space-local:
+      corvus-net:
         ipv4_address: ${CORVUS_IP:-172.28.0.10}
 
     # Ports
@@ -48,8 +50,8 @@ services:
       retries: 3
 
 networks:
-  space-local:
-    name: space-local
+  corvus-net:
+    name: corvus-net
     driver: bridge
     ipam:
       config:
