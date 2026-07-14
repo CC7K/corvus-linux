@@ -1,0 +1,25 @@
+# Environment files — contain real paths and secrets
+.env
+.env.dev
+.env.test
+.env.prod
+
+# SSH keys — never commit
+*.pem
+*.key
+!config/ssh/.gitkeep
+
+# Hermes state — CLASSIFIED
+.hermes/
+
+# Docker build artifacts
+*.tar
+*.tar.gz
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

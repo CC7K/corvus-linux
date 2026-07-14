@@ -1,0 +1,56 @@
+# Corvus-Linux Docker Compose
+# Mount points read from .env — copy .env.example to .env and adjust.
+# For fleet deployment, fork to private repo with real mount paths.
+
+version: "3.8"
+
+services:
+  corvus:
+    build: .
+    image: ${CORVUS_REGISTRY:-ghcr.io/CC7K}/corvus-linux:${CORVUS_IMAGE_TAG:-latest}
+    container_name: ${CORVUS_HOSTNAME:-corvus}
+    hostname: ${CORVUS_HOSTNAME:-corvus}
+
+    # Workspace mount — primary vault and project storage
+    volumes:
+      - ${CORVUS_WORKSPACE:-/workspace}:${CORVUS_WORKSPACE:-/workspace}
+
+    # Hermes state (optional — mount for persistent sessions)
+    # Uncomment to persist agent state across container rebuilds:
+    # - ./state/.hermes:/home/corvus/.hermes
+
+    # Network
+    networks:
+      space-local:
+        ipv4_address: ${CORVUS_IP:-172.28.0.10}
+
+    # Ports
+    ports:
+      - "${CORVUS_SSH_PORT:-2222}:${CORVUS_SSH_PORT:-22}"
+      - "${CORVUS_RAVEN_PORT:-3131}:${CORVUS_RAVEN_PORT:-3131}"
+
+    # Environment
+    environment:
+      - CORVUS_WORKSPACE=${CORVUS_WORKSPACE:-/workspace}
+      - CORVUS_HOSTNAME=${CORVUS_HOSTNAME:-corvus}
+      - CORVUS_SSH_PORT=${CORVUS_SSH_PORT:-22}
+      - CORVUS_RAVEN_PORT=${CORVUS_RAVEN_PORT:-3131}
+      - CORVUS_ENV=${CORVUS_ENV:-dev}
+
+    # Restart policy
+    restart: unless-stopped
+
+    # Health check
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "${CORVUS_SSH_PORT:-22}"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  space-local:
+    name: space-local
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${CORVUS_NETWORK_SUBNET:-172.28.0.0/16}
