@@ -43,8 +43,8 @@ This repository is the **public** build definition — it uses generic mount poi
 For actual deployment:
 
 1. **Fork** this repo to a private repository
-2. Set real mount paths in `.env` (e.g., `/mnt/dock/vaults`)
-3. Add fleet-specific config in the private fork
+2. Set real mount paths in `.env` (e.g., `/data/vaults`)
+3. Add deployment-specific config in the private fork
 4. The GitHub Actions pipeline builds and pushes to your private registry
 
 ## Classification
